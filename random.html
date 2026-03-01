@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Random Gift</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+img{
+  width:100vw;
+  height:100vh;
+  object-fit:contain;
+}
+</style>
+</head>
+
+<body>
+
+<img id="gift">
+
+<audio id="bgmusic" src="music.mp3"></audio>
+
+<!-- confetti CDN -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+const voucher = "voucher.png"
+const qua6 = "qua6.png"
+
+const otherGifts = [
+"qua1.png",
+"qua2.png",
+"qua3.png",
+"qua4.png",
+"qua5.png"
+]
+
+const giftImg = document.getElementById("gift")
+const music = document.getElementById("bgmusic")
+
+function explodeConfetti(){
+confetti({
+particleCount: 200,
+spread: 120,
+origin: { y: 0.6 }
+})
+}
+
+function vibratePhone(){
+if(navigator.vibrate){
+navigator.vibrate([300,100,300,100,500])
+}
+}
+
+function showGift(result){
+
+giftImg.src = result
+
+music.play().catch(()=>{})
+
+if(result === voucher){
+vibratePhone()
+explodeConfetti()
+}
+
+}
+
+function randomGift(){
+
+const random = Math.random()
+
+if(random < 0.6){
+return voucher
+}
+else if(random < 0.7){
+return qua6
+}
+else{
+const index = Math.floor(Math.random()*otherGifts.length)
+return otherGifts[index]
+}
+
+}
+
+function start(){
+
+// nếu đã từng mở → dùng lại kết quả cũ
+const saved = localStorage.getItem("giftResult")
+
+if(saved){
+showGift(saved)
+return
+}
+
+// chưa mở lần nào → random
+const result = randomGift()
+
+localStorage.setItem("giftResult", result)
+
+showGift(result)
+}
+
+start()
+
+</script>
+
+</body>
+</html>
